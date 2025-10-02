@@ -1,4 +1,4 @@
-import {React, useState} from "react";
+import { useState } from "react";
 import './CampaignTrailPreview.css'
 import ElectionDescription from "./ElectionDescription";
 import CandidateDescription from "./CandidateDescription";

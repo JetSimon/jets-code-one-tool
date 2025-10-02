@@ -1,5 +1,4 @@
 import "./Picker.css";
-import React from "react";
 
 function CheckBox(props) {
     return (

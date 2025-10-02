@@ -1,4 +1,4 @@
-import {React, useState, useEffect} from "react"
+import { useState } from "react"
 import { useFilePicker } from 'use-file-picker';
 import defaultData from "./data/DefaultData";
 import CampaignTrailPreview from "./components/CampaignTrailPreview";
@@ -324,7 +324,7 @@ document.head.innerHTML += "<style>#results_container {color:${endingTextColor};
           </div>
         </div>
 
-        <div class="FilterBar">
+        <div className="FilterBar">
           <button className={"FilterButton" + (mode == "ALL" ? " SelectedFilterButton" : "")} onClick={() => setMode("ALL")}>All</button>
           <button className={"FilterButton" + (mode == "THEME" ? " SelectedFilterButton" : "")} onClick={() => setMode("THEME")}>Theme</button>
           <button className={"FilterButton" + (mode == "ELECTION" ? " SelectedFilterButton" : "")} onClick={() => setMode("ELECTION")}>Election</button>

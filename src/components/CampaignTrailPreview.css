@@ -1,25 +1,25 @@
 .Fullscreen {
-    zoom:1.0;
-    width:100%;
+  zoom: 1.0;
+  width: 100%;
 }
 
 .NotFullscreen {
-    zoom: 0.5;
-    width: 50%;
+  zoom: 0.5;
+  width: 50%;
 }
 
 @media only screen and (max-width: 600px) {
-    .CampaignTrailPreview {
-      zoom:0.33;
-      margin-bottom:100px!important;
-      padding-bottom: 300px!important;
-    }
+  .CampaignTrailPreview {
+    zoom: 0.33;
+    margin-bottom: 100px !important;
+    padding-bottom: 300px !important;
   }
-  
+}
+
 
 .CampaignTrailPreview {
-    height:100%;
-    display:flex!important;
-    place-items: center;
-    justify-content: center;
+  height: 100%;
+  display: flex !important;
+  place-items: center;
+  justify-content: center;
 }
