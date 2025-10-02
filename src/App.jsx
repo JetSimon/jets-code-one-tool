@@ -306,12 +306,35 @@ document.head.innerHTML += "<style>#results_container {color:${endingTextColor};
     setData(temp);
   }
 
+  function saveCode1() {
+    if (!window.confirm("Are you sure you want to save to localStorage?")) {
+      return;
+    }
+    const localStorageCode1 = getCode();
+    localStorage.setItem("code1", localStorageCode1);
+  }
+
+  function loadCode1() {
+    if (!window.confirm("Are you sure you want to load from localStorage? This will override existing data.")) {
+      return;
+    }
+
+    try {
+      const localStorageCode1 = localStorage.getItem("code1");
+      loadTheme(localStorageCode1);
+    } catch (error) {
+      alert("Code1 not found in localStorage!", error);
+    }
+  }
+
   return (
     <div className="App">
       <Resizeable className="Editor">
         <h2 style={{ textAlign: "center" }}>Jet's Code 1 Tool</h2>
         <a style={{ textAlign: "center", "marginTop": "-16px" }} href="https://jetsimon.com/Jets-The-Campaign-Trail-Mod-Tool-Website/">Code 2 Tool Here</a>
         <div className="FilterBar">
+          <button className="EditorButton" onClick={saveCode1}>Save Code 1</button>
+          <button className="EditorButton" onClick={loadCode1}>Load Code 1</button>
           <button className="EditorButton" onClick={openFilePicker}>Import Code 1</button>
           <button className="EditorButton" onClick={exportCode1}>Export Code 1</button>
           <button className="EditorButton" onClick={copyToClipboard}>Copy to Clipboard</button>
