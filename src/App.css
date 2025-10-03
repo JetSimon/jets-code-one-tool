@@ -56,6 +56,11 @@ body,
   margin: 8px;
 }
 
+.EditorButton:hover, .FilterButton:hover {
+  cursor: pointer;
+  background-color: whitesmoke;
+}
+
 .FilterButton {
   margin: 0;
   box-shadow: none;
