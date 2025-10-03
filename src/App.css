@@ -4,7 +4,7 @@
 }
 
 .App {
-  display:flex;
+  display: flex;
   flex-direction: row;
 }
 
@@ -14,31 +14,35 @@
   }
 
   .Editor {
-    overflow-y: visible!important;
+    overflow-y: visible !important;
   }
 }
 
 .Editor {
-  display:flex;
+  display: flex;
   flex-direction: column;
-  gap:16px;
-  padding:16px;
+  gap: 16px;
+  padding: 16px;
   overflow-y: scroll;
   max-height: 95%;
 }
 
 .Settings {
-  display:flex;
+  display: flex;
   flex-direction: column;
-  gap:16px;
-  padding:16px;
+  gap: 16px;
+  padding: 16px;
 }
 
-html, .App, body, #root{
+html,
+.App,
+body,
+#root {
   height: 100%;
 }
 
-.EditorButton, .FilterButton {
+.EditorButton,
+.FilterButton {
   background-color: white;
   border-radius: 10px;
   padding: 10px;
@@ -49,11 +53,16 @@ html, .App, body, #root{
   font-weight: bold;
   position: relative;
   outline: solid gainsboro 1px;
-  margin:8px;
+  margin: 8px;
+}
+
+.EditorButton:hover, .FilterButton:hover {
+  cursor: pointer;
+  background-color: whitesmoke;
 }
 
 .FilterButton {
-  margin:0;
+  margin: 0;
   box-shadow: none;
   border-radius: 0;
 }

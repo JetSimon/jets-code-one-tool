@@ -1,4 +1,4 @@
-import {React, useState, useEffect} from "react"
+import { useState } from "react"
 import { useFilePicker } from 'use-file-picker';
 import defaultData from "./data/DefaultData";
 import CampaignTrailPreview from "./components/CampaignTrailPreview";
@@ -15,11 +15,11 @@ import runningMates from './data/running_mate.json'
 
 let pkCounter = 50000;
 
-for(let election of elections) {
+for (let election of elections) {
   election.fields.display_year = String(election.fields.year);
 }
 
-for(let candidate of candidates) {
+for (let candidate of candidates) {
   candidate.fields.running_mate = runningMates.filter((x) => x.fields.running_mate == candidate.pk).length > 0;
 }
 
@@ -49,68 +49,67 @@ function App() {
     if (campaignTrail_temp.global_parameter_json == null || campaignTrail_temp.global_parameter_json == []) {
       campaignTrail_temp.global_parameter_json = [
         {
-            "model": "campaign_trail.global_parameter",
-            "pk": 1,
-            "fields": {
-                "vote_variable": 1.125,
-                "max_swing": 0.12,
-                "start_point": 0.94,
-                "candidate_issue_weight": 10,
-                "running_mate_issue_weight": 3,
-                "issue_stance_1_max": -0.71,
-                "issue_stance_2_max": -0.3,
-                "issue_stance_3_max": -0.125,
-                "issue_stance_4_max": 0.125,
-                "issue_stance_5_max": 0.3,
-                "issue_stance_6_max": 0.71,
-                "global_variance": 0.01,
-                "state_variance": 0.005,
-                "question_count": 25,
-                "default_map_color_hex": "#C9C9C9",
-                "no_state_map_color_hex": "#999999"
-            }
+          "model": "campaign_trail.global_parameter",
+          "pk": 1,
+          "fields": {
+            "vote_variable": 1.125,
+            "max_swing": 0.12,
+            "start_point": 0.94,
+            "candidate_issue_weight": 10,
+            "running_mate_issue_weight": 3,
+            "issue_stance_1_max": -0.71,
+            "issue_stance_2_max": -0.3,
+            "issue_stance_3_max": -0.125,
+            "issue_stance_4_max": 0.125,
+            "issue_stance_5_max": 0.3,
+            "issue_stance_6_max": 0.71,
+            "global_variance": 0.01,
+            "state_variance": 0.005,
+            "question_count": 25,
+            "default_map_color_hex": "#C9C9C9",
+            "no_state_map_color_hex": "#999999"
+          }
         }
       ];
     }
 
-    if(fileContent.includes("//#startcode")) {
+    if (fileContent.includes("//#startcode")) {
       fileContent = fileContent.split("//#startcode")[0] + fileContent.split("//#endcode")[1];
     }
 
     eval(fileContent);
 
-    if(jet_data != null) {
+    if (jet_data != null) {
       console.log(jet_data)
       setHeaderColor(jet_data.headerColor);
       setWindowColor(jet_data.windowColor);
       setContainerColor(jet_data.containerColor);
       setInnerWindowColor(jet_data.innerWindowColor);
-      if(jet_data.endingTextColor) {
+      if (jet_data.endingTextColor) {
         setEndingTextColor(jet_data.endingTextColor);
       }
 
-      if(jet_data.gameTitle) {
+      if (jet_data.gameTitle) {
         setGameTitle(jet_data.gameTitle);
       }
 
-      if(jet_data.customQuote) {
+      if (jet_data.customQuote) {
         setCustomQuote(jet_data.customQuote);
       }
 
-      if(jet_data.bannerImageUrl) {
+      if (jet_data.bannerImageUrl) {
         setBannerImageUrl(jet_data.bannerImageUrl);
       }
 
-      if(jet_data.backgroundImageUrl) {
+      if (jet_data.backgroundImageUrl) {
         setBackgroundImageUrl(jet_data.backgroundImageUrl);
       }
     }
 
-    setData(() => ({...campaignTrail_temp}))
+    setData(() => ({ ...campaignTrail_temp }))
   }
 
-  function inCandidates(d, pk) 
-  {
+  function inCandidates(d, pk) {
     for (let candidate of d) {
       if (candidate.pk == pk) {
         return true;
@@ -122,12 +121,12 @@ function App() {
 
   function getCode() {
     let output = "";
-    
+
     let electionPk = data.election_json[0].pk;
 
     let newData = JSON.parse(JSON.stringify(data));
-    newData.opponents_default_json = [{"election":electionPk, "candidates":data.candidate_json.filter((x) => x.fields.running_mate == false).map((x) => x.pk)}]
-    newData.opponents_weighted_json = [{"election":electionPk, "candidates":data.candidate_json.filter((x) => x.fields.running_mate == false).map((x) => x.pk)}]
+    newData.opponents_default_json = [{ "election": electionPk, "candidates": data.candidate_json.filter((x) => x.fields.running_mate == false).map((x) => x.pk) }]
+    newData.opponents_weighted_json = [{ "election": electionPk, "candidates": data.candidate_json.filter((x) => x.fields.running_mate == false).map((x) => x.pk) }]
     newData.running_mate_json = newData.running_mate_json.filter((x) => inCandidates(newData.candidate_json, x.fields.candidate) && inCandidates(newData.candidate_json, x.fields.running_mate));
 
     newData.temp_election_list = [
@@ -139,26 +138,26 @@ function App() {
       }
     ];
 
-    for(let key in newData) {
+    for (let key in newData) {
       output += "campaignTrail_temp." + key + " = " + JSON.stringify(newData[key], null, 4) + "\n\n";
     }
 
     let jet_data = {
-      "headerColor":headerColor,
-      "windowColor":windowColor,
-      "containerColor":containerColor,
-      "innerWindowColor":innerWindowColor,
-      "bannerImageUrl":bannerImageUrl,
-      "backgroundImageUrl":backgroundImageUrl,
-      "endingTextColor":endingTextColor,
-      "customQuote":customQuote
+      "headerColor": headerColor,
+      "windowColor": windowColor,
+      "containerColor": containerColor,
+      "innerWindowColor": innerWindowColor,
+      "bannerImageUrl": bannerImageUrl,
+      "backgroundImageUrl": backgroundImageUrl,
+      "endingTextColor": endingTextColor,
+      "customQuote": customQuote
     }
 
-    if(gameTitle != "THE CAMPAIGN TRAIL") {
+    if (gameTitle != "THE CAMPAIGN TRAIL") {
       jet_data.gameTitle = gameTitle;
     }
 
-    if(customQuote != "") {
+    if (customQuote != "") {
       jet_data.customQuote = customQuote;
     }
 
@@ -169,7 +168,7 @@ function App() {
   }
 
   function getThemeCode() {
-    let quoteHtml = customQuote != "" ? `<font id="wittyquote" size="4" color="white"><em>`+customQuote+`</em></font>` : "";
+    let quoteHtml = customQuote != "" ? `<font id="wittyquote" size="4" color="white"><em>` + customQuote + `</em></font>` : "";
     let output = `
 ${gameTitle != "THE CAMPAIGN TRAIL" || customQuote != "" ? `\ncorrr = '\\n              <h2>${gameTitle}</h2>${quoteHtml}\\n            ';\n` : ""}
 
@@ -281,50 +280,73 @@ document.head.innerHTML += "<style>#results_container {color:${endingTextColor};
 
     temp.global_parameter_json = [
       {
-          "model": "campaign_trail.global_parameter",
-          "pk": 1,
-          "fields": {
-              "vote_variable": 1.125,
-              "max_swing": 0.12,
-              "start_point": 0.94,
-              "candidate_issue_weight": 10,
-              "running_mate_issue_weight": 3,
-              "issue_stance_1_max": -0.71,
-              "issue_stance_2_max": -0.3,
-              "issue_stance_3_max": -0.125,
-              "issue_stance_4_max": 0.125,
-              "issue_stance_5_max": 0.3,
-              "issue_stance_6_max": 0.71,
-              "global_variance": 0.01,
-              "state_variance": 0.005,
-              "question_count": 25,
-              "default_map_color_hex": "#C9C9C9",
-              "no_state_map_color_hex": "#999999"
-          }
+        "model": "campaign_trail.global_parameter",
+        "pk": 1,
+        "fields": {
+          "vote_variable": 1.125,
+          "max_swing": 0.12,
+          "start_point": 0.94,
+          "candidate_issue_weight": 10,
+          "running_mate_issue_weight": 3,
+          "issue_stance_1_max": -0.71,
+          "issue_stance_2_max": -0.3,
+          "issue_stance_3_max": -0.125,
+          "issue_stance_4_max": 0.125,
+          "issue_stance_5_max": 0.3,
+          "issue_stance_6_max": 0.71,
+          "global_variance": 0.01,
+          "state_variance": 0.005,
+          "question_count": 25,
+          "default_map_color_hex": "#C9C9C9",
+          "no_state_map_color_hex": "#999999"
+        }
       }
     ];
 
     setData(temp);
   }
 
+  function saveCode1() {
+    if (!window.confirm("Are you sure you want to save to localStorage?")) {
+      return;
+    }
+    const localStorageCode1 = getCode();
+    localStorage.setItem("code1", localStorageCode1);
+  }
+
+  function loadCode1() {
+    if (!window.confirm("Are you sure you want to load from localStorage? This will override existing data.")) {
+      return;
+    }
+
+    try {
+      const localStorageCode1 = localStorage.getItem("code1");
+      loadTheme(localStorageCode1);
+    } catch (error) {
+      alert("Code1 not found in localStorage!", error);
+    }
+  }
+
   return (
     <div className="App">
       <Resizeable className="Editor">
-        <h2 style={{textAlign:"center"}}>Jet's Code 1 Tool</h2>
-        <a style={{textAlign:"center", "marginTop":"-16px"}} href="https://jetsimon.com/Jets-The-Campaign-Trail-Mod-Tool-Website/">Code 2 Tool Here</a>
+        <h2 style={{ textAlign: "center" }}>Jet's Code 1 Tool</h2>
+        <a style={{ textAlign: "center", "marginTop": "-16px" }} href="https://jetsimon.com/Jets-The-Campaign-Trail-Mod-Tool-Website/">Code 2 Tool Here</a>
         <div className="FilterBar">
+          <button className="EditorButton" onClick={saveCode1}>Save Code 1</button>
+          <button className="EditorButton" onClick={loadCode1}>Load Code 1</button>
           <button className="EditorButton" onClick={openFilePicker}>Import Code 1</button>
           <button className="EditorButton" onClick={exportCode1}>Export Code 1</button>
           <button className="EditorButton" onClick={copyToClipboard}>Copy to Clipboard</button>
-          <div style={{margin:"auto"}}>
-          <label>Or choose a template</label>
-          <select onChange={selectTemplate}>
-              {elections.map((x) =><option key={x.pk} value={x.pk}>{x.fields.display_year}</option>)}
-          </select>
+          <div style={{ margin: "auto" }}>
+            <label>Or choose a template</label>
+            <select onChange={selectTemplate}>
+              {elections.map((x) => <option key={x.pk} value={x.pk}>{x.fields.display_year}</option>)}
+            </select>
           </div>
         </div>
 
-        <div class="FilterBar">
+        <div className="FilterBar">
           <button className={"FilterButton" + (mode == "ALL" ? " SelectedFilterButton" : "")} onClick={() => setMode("ALL")}>All</button>
           <button className={"FilterButton" + (mode == "THEME" ? " SelectedFilterButton" : "")} onClick={() => setMode("THEME")}>Theme</button>
           <button className={"FilterButton" + (mode == "ELECTION" ? " SelectedFilterButton" : "")} onClick={() => setMode("ELECTION")}>Election</button>
@@ -332,31 +354,31 @@ document.head.innerHTML += "<style>#results_container {color:${endingTextColor};
           <button className={"FilterButton" + (mode == "MISC" ? " SelectedFilterButton" : "")} onClick={() => setMode("MISC")}>Misc</button>
         </div>
 
-        <div className="Settings" style={{display:(mode == "ALL" || mode == "THEME") ? "flex" : "none"}}>
-        <h3>Theme</h3>
-        <Picker target="Header Color" color={headerColor} setColor={setHeaderColor}></Picker>
-        <Picker target="Window Color" color={windowColor} setColor={setWindowColor}></Picker>
-        <Picker target="Container Color" color={containerColor} setColor={setContainerColor}></Picker>
-        <Picker target="Inner Window Color" color={innerWindowColor} setColor={setInnerWindowColor}></Picker>
-        <TextInput label="Banner Image URL" icon="🖼️" value={bannerImageUrl} setValue={setBannerImageUrl}></TextInput>
-        <TextInput label="Background Image URL" icon="🖼️" value={backgroundImageUrl} setValue={setBackgroundImageUrl}></TextInput>
+        <div className="Settings" style={{ display: (mode == "ALL" || mode == "THEME") ? "flex" : "none" }}>
+          <h3>Theme</h3>
+          <Picker target="Header Color" color={headerColor} setColor={setHeaderColor}></Picker>
+          <Picker target="Window Color" color={windowColor} setColor={setWindowColor}></Picker>
+          <Picker target="Container Color" color={containerColor} setColor={setContainerColor}></Picker>
+          <Picker target="Inner Window Color" color={innerWindowColor} setColor={setInnerWindowColor}></Picker>
+          <TextInput label="Banner Image URL" icon="🖼️" value={bannerImageUrl} setValue={setBannerImageUrl}></TextInput>
+          <TextInput label="Background Image URL" icon="🖼️" value={backgroundImageUrl} setValue={setBackgroundImageUrl}></TextInput>
         </div>
 
-        <div className="Settings" style={{display:(mode == "ALL" || mode == "ELECTION") ? "flex" : "none"}}>
-        <h3>Election</h3>
-        <TextInput label="Displayed Election Year" icon="✍️" value={data.election_json[0].fields.display_year} setValue={setElectionYear}></TextInput>
-        <TextInput label="Election Image" icon="🖼️" value={data.election_json[0].fields.image_url} setValue={setElectionImage}></TextInput>
-        <TextInput label="Advisor Image" icon="🖼️" value={data.election_json[0].fields.advisor_url} setValue={setAdvisorImage}></TextInput>
-        <TextArea label="Election Summary" icon="✍️" value={data.election_json[0].fields.summary} setValue={setElectionSummary}></TextArea>
+        <div className="Settings" style={{ display: (mode == "ALL" || mode == "ELECTION") ? "flex" : "none" }}>
+          <h3>Election</h3>
+          <TextInput label="Displayed Election Year" icon="✍️" value={data.election_json[0].fields.display_year} setValue={setElectionYear}></TextInput>
+          <TextInput label="Election Image" icon="🖼️" value={data.election_json[0].fields.image_url} setValue={setElectionImage}></TextInput>
+          <TextInput label="Advisor Image" icon="🖼️" value={data.election_json[0].fields.advisor_url} setValue={setAdvisorImage}></TextInput>
+          <TextArea label="Election Summary" icon="✍️" value={data.election_json[0].fields.summary} setValue={setElectionSummary}></TextArea>
         </div>
 
-        <div className="Settings" style={{display:(mode == "ALL" || mode == "CANDIDATES") ? "flex" : "none"}}>
+        <div className="Settings" style={{ display: (mode == "ALL" || mode == "CANDIDATES") ? "flex" : "none" }}>
           <h3>Candidates ({data.candidate_json.length})</h3>
           <button className="EditorButton GreenButton" onClick={addCandidate}>Add Candidate</button>
           {data.candidate_json.map((x) => <CandidateEditor setData={setData} key={data.candidate_json.indexOf(x)} index={data.candidate_json.indexOf(x)} data={data}></CandidateEditor>)}
-        </div> 
+        </div>
 
-        <div className="Settings" style={{display:(mode == "ALL" || mode == "MISC") ? "flex" : "none"}}>
+        <div className="Settings" style={{ display: (mode == "ALL" || mode == "MISC") ? "flex" : "none" }}>
           <h3>Misc</h3>
           <TextInput label="Credits" icon="🧍" value={data.credits} setValue={setCredits}></TextInput>
           <TextInput label="Question Count" icon="❓" value={data.global_parameter_json[0].fields.question_count} setValue={setQuestionCount}></TextInput>
@@ -365,11 +387,11 @@ document.head.innerHTML += "<style>#results_container {color:${endingTextColor};
           <TextInput label="Custom Quote" icon="🪶" value={customQuote} setValue={setCustomQuote}></TextInput>
         </div>
 
-        <p style={{textAlign:"center",fontSize:"10px", color:"lightgrey"}}>version 1.0.9</p>
+        <p style={{ textAlign: "center", fontSize: "10px", color: "lightgrey" }}>version 1.0.9</p>
 
       </Resizeable>
-      <div style={{width:"100%"}}>
-        <CampaignTrailPreview customQuote={customQuote} gameTitle={gameTitle} innerWindowColor={innerWindowColor} data={data} credits={data.credits} electionImage={data.election_json[0].fields.image_url} electionSummary={data.election_json[0].fields.summary} electionYear={data.election_json[0].fields.display_year} fullscreen={fullscreen} headerColor={headerColor} windowColor={windowColor} containerColor={containerColor} backgroundImageUrl={backgroundImageUrl} bannerImageUrl={bannerImageUrl}/>
+      <div style={{ width: "100%" }}>
+        <CampaignTrailPreview customQuote={customQuote} gameTitle={gameTitle} innerWindowColor={innerWindowColor} data={data} credits={data.credits} electionImage={data.election_json[0].fields.image_url} electionSummary={data.election_json[0].fields.summary} electionYear={data.election_json[0].fields.display_year} fullscreen={fullscreen} headerColor={headerColor} windowColor={windowColor} containerColor={containerColor} backgroundImageUrl={backgroundImageUrl} bannerImageUrl={bannerImageUrl} />
       </div>
     </div>
   );
